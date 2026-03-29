@@ -1,43 +1,59 @@
 using UnityEngine;
+using Photon.Pun;
+
 
 public class PlayerStats : MonoBehaviour
 {
-    public float timeLeft = 300f;
-    public float hunger = 0f; // 0 = full, 100 = starving
+    public float maxHunger = 100f;
+    public float hunger = 0f;
+
+    public float totalTime = 120f; // 2 minutes (you can change to 7200 for 2 hours)
+    public float currentTime;
+
+    private PhotonView pv;
+
+    void Start()
+    {
+        pv = GetComponent<PhotonView>();
+
+        //if (!pv.IsMine)
+        //{
+        //    enabled = false;
+        //    return;
+        //}
+        Debug.Log("Stats running...");
+
+        currentTime = totalTime;
+    }
 
     void Update()
     {
-        // Hunger increases
-        hunger += Time.deltaTime * 2f;
+        // Decrease time
+        currentTime -= Time.deltaTime;
 
-        if (hunger > 100) hunger = 100;
+        // Increase hunger
+        hunger += Time.deltaTime * 2f; // speed of hunger
 
-        // Time drain based on hunger
-        float multiplier = 1f;
+        // Clamp hunger
+        hunger = Mathf.Clamp(hunger, 0, maxHunger);
 
-        if (hunger > 80) multiplier = 3f;
-        else if (hunger > 50) multiplier = 2f;
-        else if (hunger > 20) multiplier = 1.5f;
-
-        // Time decreases
-        timeLeft -= Time.deltaTime * multiplier;
-
-        Debug.Log("Time: " + timeLeft + " | Hunger: " + hunger);
-
-        if (timeLeft <= 0)
+        // Check lose condition
+        if (hunger >= maxHunger || currentTime <= 0)
         {
-            Debug.Log("Player Eliminated");
+            Debug.Log("GAME OVER");
         }
+
+        // Debug display
+        Debug.Log("Time: " + Mathf.Ceil(currentTime) + " | Hunger: " + hunger);
     }
 
-    public void AddTime(float amount)
-    {
-        timeLeft += amount;
-    }
-
-    public void EatFood(float amount)
+    // Call this when player eats
+    public void Eat(float amount)
     {
         hunger -= amount;
-        if (hunger < 0) hunger = 0;
+        hunger = Mathf.Clamp(hunger, 0, maxHunger);
+
+        Debug.Log("Ate food! Hunger: " + hunger);
     }
+     
 }

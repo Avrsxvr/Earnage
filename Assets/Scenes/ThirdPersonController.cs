@@ -1,6 +1,7 @@
 using UnityEngine;
 using Photon.Pun;
 
+
 public class ThirdPersonController : MonoBehaviour
 {
     public float speed = 5f;
@@ -11,15 +12,17 @@ public class ThirdPersonController : MonoBehaviour
 
     private CharacterController controller;
     private float yRotation = 0f;
+    private PhotonView pv;
 
     void Start()
     {
-        controller = GetComponent<CharacterController>();
+        pv = GetComponent<PhotonView>();
 
-        if (!GetComponent<PhotonView>().IsMine)
-        {
-            enabled = false;
-        }
+            if (!pv.IsMine)
+            {
+                enabled = false;
+            }
+        
     }
 
     void Update()
