@@ -93,7 +93,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 134632928459885182}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!114 &591001630355644757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -166,9 +166,10 @@ GameObject:
   - component: {fileID: 2148122436034985350}
   - component: {fileID: 4045237092365551789}
   - component: {fileID: 1848121053400522571}
+  - component: {fileID: 2561057514790428232}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -337,6 +338,19 @@ MonoBehaviour:
   hunger: 0
   totalTime: 1200
   currentTime: 0
+--- !u!114 &2561057514790428232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2013045495262417248}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd1cffd019f8dda4d9ee0a6cd6d12e68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  listenDistance: 5
 --- !u!1 &5489654013613055150
 GameObject:
   m_ObjectHideFlags: 0
